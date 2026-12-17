@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e0e0e0;
+  --foreground: #111111;
+  --kato-surface: #e0e0e0;
+  --kato-ink: #1a1a1a;
+  --kato-help: #2f3131;
+  --kato-gold: #f5c518;
+  --kato-gold-hover: #ffd84a;
+  --kato-red: #c8102e;
+  --kato-cmg: #eb514c;
+  --kato-footer: #f3f3f5;
+  --kato-footer-bar: #3c3c3c;
+  --kato-green: #3f5a28;
+  --kato-stats: #128204;
+  --kato-magenta: #e2057d;
+  --kato-profile-title: #d92d51;
+  --kato-profile-pink: #d61f8a;
+  --kato-profile-orange: #ea952a;
+  --kato-profile-green: #2f9630;
+  --kato-profile-blue: #3535ee;
+  --kato-profile-alert: #b91c4a;
+  --kato-content: 61.5rem;
+  --kato-gutter: clamp(1.25rem, 5.2vw, 7rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-cabin);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cabin), "Cabin", system-ui, sans-serif;
+}
+
+.kato-shell {
+  width: min(100% - (var(--kato-gutter) * 2), var(--kato-content));
+  margin-inline: auto;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s ease-out both;
+}
+
+.animate-float-in {
+  animation: float-in 0.95s ease-out 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float-in {
+    animation: none;
+  }
 }
