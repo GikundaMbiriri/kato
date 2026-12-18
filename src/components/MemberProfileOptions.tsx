@@ -9,7 +9,7 @@ type ProfileCard = {
 
 const profiles: readonly ProfileCard[] = [
   {
-    title: "CORPORATE MEMBERS",
+    title: "Priority Plus Profile",
     color: "var(--kato-profile-pink)",
     eligibleMembers: "Corporate Members",
     pageSize: "Double Page",
@@ -18,7 +18,7 @@ const profiles: readonly ProfileCard[] = [
       "Two-page branded business feature, detailed service offering, logo, full contact details, and a custom QR code linking directly to your member profile or website.",
   },
   {
-    title: "CORPORATE, A & B MEMBERS",
+    title: "Priority Profile",
     color: "var(--kato-profile-title)",
     eligibleMembers: "Corporate, Category A & B Members",
     pageSize: "Full Page",
@@ -27,7 +27,7 @@ const profiles: readonly ProfileCard[] = [
       "Full-page branded business feature showcasing your services, company logo, contact details, and a custom QR code linking to your profile or website.",
   },
   {
-    title: "A & B MEMBERS",
+    title: "Spotlight Profile",
     color: "var(--kato-profile-orange)",
     eligibleMembers: "Category A & B Members",
     pageSize: "Half Page",
@@ -36,7 +36,7 @@ const profiles: readonly ProfileCard[] = [
       "Detailed company profile, logo, contact details, and a custom QR code placed alongside your profile.",
   },
   {
-    title: "CATEGORY C & D MEMBERS",
+    title: "Showcase Profile",
     color: "var(--kato-profile-green)",
     eligibleMembers: "Category C & D Members",
     pageSize: "Quarter Page",
@@ -45,7 +45,7 @@ const profiles: readonly ProfileCard[] = [
       "Structured company overview highlighting your core specialization, logo, and contact details.",
   },
   {
-    title: "E & Associate Members",
+    title: "Essential Profile",
     color: "var(--kato-profile-blue)",
     eligibleMembers: "Category E & Associate Members",
     pageSize: "Eighth Page",
@@ -54,7 +54,7 @@ const profiles: readonly ProfileCard[] = [
       "Summarized company overview, logo, and contact details.",
   },
   {
-    title: "LISTING",
+    title: "Standard Listing",
     color: "#111111",
     eligibleMembers:
       "All Members (Category E, Associates & members without an ad budget)",
