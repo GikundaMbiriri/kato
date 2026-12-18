@@ -64,6 +64,15 @@ body {
   }
 }
 
+@keyframes expo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.75s ease-out both;
 }
@@ -72,9 +81,19 @@ body {
   animation: float-in 0.95s ease-out 0.12s both;
 }
 
+.animate-expo-marquee {
+  animation: expo-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-expo-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .animate-float-in {
+  .animate-float-in,
+  .animate-expo-marquee {
     animation: none;
   }
 }

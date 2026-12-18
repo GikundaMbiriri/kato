@@ -8,8 +8,8 @@ export function CtaBar() {
           Secure Your Spot Today
         </p>
         <div className="flex flex-wrap gap-2.5">
-          <CtaButton href="#submit-profile">Submit Your Profile</CtaButton>
-          <CtaButton href="#book-advertising">Book Advertising Space</CtaButton>
+          <CtaButton href="/submit-profile">Submit Your Profile</CtaButton>
+          <CtaButton href="/book-advertising">Book Advertising Space</CtaButton>
         </div>
       </div>
     </div>

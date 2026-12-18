@@ -13,7 +13,7 @@ export function HelpCta() {
           directory and ensure you meet your business goals.
         </p>
         <CtaButton
-          href="#speak-to-sales"
+          href="/speak-to-sales"
           className="mt-7 h-[2.55rem] px-7 text-[0.88rem] sm:mt-8 sm:h-[2.7rem] sm:px-8 sm:text-[0.92rem]"
         >
           Speak to sales team

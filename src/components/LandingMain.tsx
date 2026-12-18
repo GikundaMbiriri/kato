@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CtaButton } from "./CtaButton";
+import { HeroBannerSlider } from "./HeroBannerSlider";
 
 function BookMockup({ className = "" }: { className?: string }) {
   return (
@@ -20,23 +21,16 @@ export function LandingMain() {
   return (
     <section className="relative overflow-x-clip bg-[var(--kato-surface)]">
       {/* Desktop absolute book spanning hero + intro */}
-      <div className="pointer-events-none absolute inset-x-0 top-[1.1rem] z-20 hidden lg:block">
+      <div className="pointer-events-none absolute inset-x-0 top-[3.5rem] z-20 hidden lg:block">
         <div className="kato-shell flex justify-end">
           <BookMockup className="animate-float-in w-[min(48%,30.5rem)]" />
         </div>
       </div>
 
-      {/* Sunset hero band */}
+      {/* Sliding hero banner band */}
       <div className="relative isolate min-h-[21rem] overflow-hidden sm:min-h-[23rem] lg:min-h-[27.5rem]">
-        <Image
-          src="/images/kato-sunset.jpg"
-          alt="Kenyan savanna at sunset"
-          fill
-          priority
-          className="object-cover object-[68%_40%]"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
+        <HeroBannerSlider />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
 
         <div className="kato-shell relative">
           <div className="animate-fade-up max-w-[32rem] py-9 text-white sm:py-11 lg:w-[52%] lg:max-w-[32.5rem] lg:py-[3.35rem]">
@@ -73,8 +67,8 @@ export function LandingMain() {
               access to accurate, up-to-date market intelligence.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-6">
-              <CtaButton href="#submit-profile">Submit Your Profile</CtaButton>
-              <CtaButton href="#book-advertising">
+              <CtaButton href="/submit-profile">Submit Your Profile</CtaButton>
+              <CtaButton href="/book-advertising">
                 Book Advertising Space
               </CtaButton>
             </div>

@@ -129,7 +129,7 @@ export function MemberProfileOptions() {
               </article>
 
               <a
-                href="#submit-profile"
+                href="/submit-profile"
                 className="mt-4 inline-flex h-[2.15rem] w-full max-w-[11.5rem] items-center justify-center self-center rounded-full px-5 text-[0.82rem] font-semibold text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition hover:brightness-110 sm:mt-5 sm:h-[2.25rem] sm:text-[0.86rem]"
                 style={{ backgroundColor: profile.color }}
               >
