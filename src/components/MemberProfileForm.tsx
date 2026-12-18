@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { submitDirectoryForm } from "@/lib/submitForm";
 
 const membershipCategories = [
   "Corporate",
@@ -64,7 +65,9 @@ export function MemberProfileForm() {
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedPlacements, setSelectedPlacements] = useState<string[]>([]);
   const [selectedPayments, setSelectedPayments] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   function toggleValue(
     value: string,
@@ -119,9 +122,24 @@ export function MemberProfileForm() {
 
             <form
               className="mt-6 space-y-5"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                setSubmitted(true);
+                setSubmitting(true);
+                setSubmitError(null);
+                const result = await submitDirectoryForm(
+                  event.currentTarget,
+                  "KATO Members Profile Form",
+                  "New KATO Member Profile Submission",
+                );
+                setSubmitting(false);
+                if (result.ok) {
+                  setSubmitted(true);
+                } else {
+                  setSubmitError(
+                    result.error ||
+                      "Unable to send submission. Please try again.",
+                  );
+                }
               }}
             >
               <div className="max-w-[36.5rem] space-y-5">
@@ -589,14 +607,20 @@ export function MemberProfileForm() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center rounded-[2px] bg-[#e64431] px-8 text-[0.78rem] font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-[#cf3927]"
+                  disabled={submitting}
+                  className="inline-flex h-10 items-center justify-center rounded-[2px] bg-[#e64431] px-8 text-[0.78rem] font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-[#cf3927] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  SUBMIT
+                  {submitting ? "SUBMITTING..." : "SUBMIT"}
                 </button>
                 {submitted ? (
                   <p className="mt-3 text-[0.82rem] font-medium text-[var(--kato-stats)]">
                     Thank you! Your KATO member profile submission has been
                     received and our team will connect to confirm your booking.
+                  </p>
+                ) : null}
+                {submitError ? (
+                  <p className="mt-3 text-[0.82rem] font-medium text-[var(--kato-red)]">
+                    {submitError}
                   </p>
                 ) : null}
               </div>

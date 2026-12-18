@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { submitDirectoryForm } from "@/lib/submitForm";
 
 const interestOptions = ["Advertising", "Members profile", "Other"] as const;
 
 export function InquiryForm() {
   const [interest, setInterest] = useState<string>("Other");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20">
@@ -18,9 +21,23 @@ export function InquiryForm() {
         <div className="mt-6 rounded-[6px] bg-white px-6 py-8 shadow-[0_6px_30px_rgba(0,0,0,0.09)] sm:px-8 sm:py-9">
           <form
             className="space-y-4"
-            onSubmit={(event) => {
+            onSubmit={async (event) => {
               event.preventDefault();
-              setSubmitted(true);
+              setSubmitting(true);
+              setSubmitError(null);
+              const result = await submitDirectoryForm(
+                event.currentTarget,
+                "Sales Inquiry Form",
+                "New KATO Directory Sales Inquiry",
+              );
+              setSubmitting(false);
+              if (result.ok) {
+                setSubmitted(true);
+              } else {
+                setSubmitError(
+                  result.error || "Unable to send inquiry. Please try again.",
+                );
+              }
             }}
           >
             <fieldset>
@@ -256,14 +273,20 @@ export function InquiryForm() {
               <div className="pt-3">
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--kato-gold)] px-6 text-[0.8rem] font-semibold text-white transition hover:bg-[var(--kato-gold-hover)]"
+                  disabled={submitting}
+                  className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--kato-gold)] px-6 text-[0.8rem] font-semibold text-white transition hover:bg-[var(--kato-gold-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Submit
+                  {submitting ? "Submitting..." : "Submit"}
                 </button>
                 {submitted ? (
                   <p className="mt-3 text-[0.8rem] font-medium text-[var(--kato-stats)]">
                     Thank you! Your inquiry has been received and our sales team
                     will get back to you shortly.
+                  </p>
+                ) : null}
+                {submitError ? (
+                  <p className="mt-3 text-[0.8rem] font-medium text-[var(--kato-red)]">
+                    {submitError}
                   </p>
                 ) : null}
               </div>
